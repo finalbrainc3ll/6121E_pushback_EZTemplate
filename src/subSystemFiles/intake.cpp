@@ -32,24 +32,12 @@ void setIntakeMotors() {
             
         
         if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) { 
-            setIntake(127, 127, 127);
+            setIntake(-127, +127, +127);
 
-        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) || intakeState == 2 ) {
-            setIntake(127, 127 , 127);            
+        } else if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) { 
+            setIntake(127, -127, -127);
 
+        } else {
+            setIntake(0, 0, 0);
         }
-        else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) || intakeState == 1){ //score middle goal
-            setIntake(80,-80, 127); 
-        }
-        
-        else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
-            setIntake(-127,-127, -127);
-        }
-        else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)|| intakeState == 3){
-            setIntake(45,-45, 127);
-        }
-        
-        else{
-            setIntake(0,20,0);            
-        }  
 }

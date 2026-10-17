@@ -10,28 +10,17 @@
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
 /////
-#define DIGITAL_SENSOR_PORT 'A'
-#define DIGITAL_SENSOR_PORT1 'B'
-#define DIGITAL_SENSOR_PORT2 'H' 
-#define DIGITAL_SENSOR_PORT3 'G' 
+#define DIGITAL_SENSOR_PORT_A 'A'
 
-#define LEFT_DIST_SENSOR_PORT 4 
-#define BACK_DIST_SENSOR_PORT 1
-#define RIGHT_DIST_SENSOR_PORT 2
 
-pros::ADIPneumatics midGoalDescore(DIGITAL_SENSOR_PORT, false);
-pros::ADIPneumatics hood(DIGITAL_SENSOR_PORT1, false); //update digital sensor port
+pros::ADIPneumatics claw(DIGITAL_SENSOR_PORT_A, false);
 
-pros::ADIPneumatics matchLoad(DIGITAL_SENSOR_PORT2,false);
-pros::ADIPneumatics wing(DIGITAL_SENSOR_PORT3, false);
 
 
 //construct distance sensors
-pros::Distance leftDistanceSensor(LEFT_DIST_SENSOR_PORT);
 //pros::Distance rightDistanceSensor(RIGHT_DIST_SENSOR_PORT);
 //pros::Distance backDistanceSensor(BACK_DIST_SENSOR_PORT);
 
-int program = 0; // 0 = match, 1 = skills
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
@@ -82,6 +71,9 @@ void initialize() {
 
   // Set the drive to your own constants from autons.cpp!
   default_constants();
+  intake1.set_brake_mode(pros::v5::MotorBrake::hold);
+  intake2.set_brake_mode(pros::v5::MotorBrake::hold);
+  intake3.set_brake_mode(pros::v5::MotorBrake::hold);
 
   // These are already defaulted to these buttons, but you can change the left/right curve buttons here!
   // chassis.opcontrol_curve_buttons_left_set(pros::E_CONTROLLER_DIGITAL_LEFT, pros::E_CONTROLLER_DIGITAL_RIGHT);  // If using tank, only the left side is used.
@@ -90,59 +82,21 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
       
-      {"Left Qual", leftQual},
       
-      {"right 3+4", rightLowGoal},
-
-      {"gurt", doNothing},
-      {"Left Elim", leftElim},
-
-      {"Right Qual", rightQual},
-
-      {"Turn\n\nTurn 3 times.", turn_example},
-
-
-
-      {"Solo AWP Purple", soloAWPPurple},
-
-      {"Solo AWP Yellow", soloAWPYellow},
-
-      {"Skills", skills},
-
-
-
-       {"Solo AWP", soloAWP},
-
-      {"Turn\n\nTurn 3 times.", turn_example},
-
-      {"Drive\n\nDrive forward and come back", drive_example},
-      
-
-      
-
-      {"Left Elim", leftElim},
-
-      {"Left Qual", leftQual},
-
-     
-
-
-
-      {"Left Qual", leftQual},
   
       
-      {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
-      {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
-      {"Swing Turn\n\nSwing in an 'S' curve", swing_example},
-      {"Motion Chaining\n\nDrive forward, turn, and come back, but blend everything together :D", motion_chaining},
-      {"Combine all 3 movements", combining_movements},
-      {"Interference\n\nAfter driving forward, robot performs differently if interfered or not", interfered_example},
-      {"Simple Odom\n\nThis is the same as the drive example, but it uses odom instead!", odom_drive_example},
-      {"Pure Pursuit\n\nGo to (0, 30) and pass through (6, 10) on the way.  Come back to (0, 0)", odom_pure_pursuit_example},
-      {"Pure Pursuit Wait Until\n\nGo to (24, 24) but start running an intake once the robot passes (12, 24)", odom_pure_pursuit_wait_until_example},
-      {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
-      {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
-      {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets}
+      // {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
+      // {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
+      // {"Swing Turn\n\nSwing in an 'S' curve", swing_example},
+      // {"Motion Chaining\n\nDrive forward, turn, and come back, but blend everything together :D", motion_chaining},
+      // {"Combine all 3 movements", combining_movements},
+      // {"Interference\n\nAfter driving forward, robot performs differently if interfered or not", interfered_example},
+      // {"Simple Odom\n\nThis is the same as the drive example, but it uses odom instead!", odom_drive_example},
+      // {"Pure Pursuit\n\nGo to (0, 30) and pass through (6, 10) on the way.  Come back to (0, 0)", odom_pure_pursuit_example},
+      // {"Pure Pursuit Wait Until\n\nGo to (24, 24) but start running an intake once the robot passes (12, 24)", odom_pure_pursuit_wait_until_example},
+      // {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
+      // {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
+      // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets}
   });
 
   // Initialize chassis and auton selector
@@ -329,9 +283,9 @@ void opcontrol() {
 
     // . . .
     // Put more user control code here!
-    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)){
-    //     midGoal.toggle();
-    // }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
+        claw.toggle();
+     }
     // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
     //     wing.toggle();
     // }
@@ -351,24 +305,8 @@ void opcontrol() {
             //     tripleStateDown.retract();
             //     tripleStateUp.extend();
             // }
-            if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) { 
-              hood.extend();
-            } else{
-              hood.retract();
-              
-            }
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
-              midGoalDescore.toggle();
-            }
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){
-              wing.toggle();
-            }
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)){
-                matchLoad.toggle();
-            }
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
-                intakeState = 0;
-            }
+            
+            
             
     
     pros::delay(20);
