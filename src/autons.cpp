@@ -422,9 +422,10 @@ void leftQual(){
   chassis.drive_angle_set(0_deg); //sets initial heading to facing 0 degrees
   //wing.extend();
   
-  chassis.pid_drive_set(32.2, 80); //drive till in front of match load
-  pros::delay(1000);
+  chassis.pid_drive_set(30, 100); //drive till in front of match load
+  pros::delay(800);
   
+<<<<<<< HEAD
   //matchLoad.extend();
   chassis.pid_turn_set(270_deg, 105); //turn to face match load
   pros::delay(450);
@@ -442,41 +443,74 @@ void leftQual(){
   //fullIntake();
   pros::delay(1100); //wait for balls to be scored
   //stopIntake();
+=======
+  matchLoad.extend();
+  chassis.pid_turn_set(270_deg, 115); //turn to face match load
+  pros::delay(425);
+
+  chassis.pid_drive_set(13, 75); //drive into matchload
+  fullIntake();
+  pros::delay(1100); //wait for balls to be intaken
+
+  chassis.pid_drive_set(-33, 95); //move backwards into long goal
+  pros::delay(650); //wait a bit before retracting matchload
+  matchLoad.retract(); //retract match load 
+  pros::delay(150);
+
+  hood.extend();
+  fullIntake();
+  pros::delay(1200); //wait for balls to be scored
+  stopIntake();
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
 
   chassis.drive_angle_set(270);
 
-  chassis.pid_turn_set(164, 105); // turn to face next set of balls while at long goal
-  pros::delay(800);
+  chassis.pid_turn_set(164, 115); // turn to face next set of balls while at long goal
+  pros::delay(700);
 
   chassis.pid_drive_set(14, 60); //move forward into next set of balls
   //hood.retract();
   //fullIntake();
   pros::delay(700);
-  
-  chassis.pid_turn_set(315, 115); // face back towards to mid goal
+
+  chassis.pid_turn_set(313.5, 115); // face back towards to mid goal
   pros::delay(600);
 
   chassis.pid_drive_set(-1 * (get_distance(-23.8, 19.729, -9.8, 9.8)), 65); //drive into mid goal
+<<<<<<< HEAD
   //stopIntake();
   pros::delay(600);
 
   //midGoalIntake(); //score mid goal
   pros::delay(1300);
   //stopIntake(); //stop scoring
+=======
+  pros::delay(400);
+  stopIntake();
+  pros::delay(200);
+
+  midGoalIntake(); //score mid goal
+  // pros::delay(1300);
+  // stopIntake(); //stop scoring
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
   
-  chassis.pid_turn_set(315, 105); //turn to face wing setup
-  pros::delay(600);
+  // chassis.pid_turn_set(315, 105); //turn to face wing setup
+  // pros::delay(600);
 
-  chassis.pid_drive_set(28.5, 70); //drive out to set up wing push
-  pros::delay(800);
+  // chassis.pid_drive_set(28.5, 70); //drive out to set up wing push
+  // pros::delay(800);
 
-  chassis.pid_turn_set(90, 110); //turn to set up wing push
-  pros::delay(600);
+  // chassis.pid_turn_set(90, 110); //turn to set up wing push
+  // pros::delay(600);
 
+<<<<<<< HEAD
   //wing.retract();
+=======
+  // wing.retract();
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
 
-  chassis.pid_drive_set(25, 127); //drive for wing push
-  chassis.pid_wait();
+  // chassis.pid_drive_set(25, 127); //drive for wing push
+  // chassis.pid_wait();
 }
 // /**
 //  * @brief rightQual w/ low goal
@@ -485,6 +519,7 @@ void leftQual(){
 //   chassis.drive_angle_set(180_deg); //sets initial heading to facing 0 degrees
 //   //wing.extend();
   
+<<<<<<< HEAD
 //   chassis.pid_drive_set(32.2, 80); //drive till in front of match load
 //   pros::delay(1000);
   
@@ -495,12 +530,25 @@ void leftQual(){
 //   chassis.pid_drive_set(11.75, 75); //drive into matchload
 //   fullIntake();
 //   pros::delay(900); //wait for balls to be intaken
+=======
+  chassis.pid_drive_set(31.6, 80); //drive till in front of match load
+  pros::delay(1000);
+  
+  matchLoad.extend();
+  chassis.pid_turn_set(270_deg, 105); //turn to face match load
+  pros::delay(600);
+
+  chassis.pid_drive_set(12.5, 65); //drive into matchload
+  fullIntake();
+  pros::delay(1000); //wait for balls to be intaken
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
 
 //   chassis.pid_drive_set(-33, 80); //move backwards into long goal
 //   pros::delay(700); //wait a bit before retracting matchload
 //   //matchLoad.retract(); //retract match load 
 //   pros::delay(150);
 
+<<<<<<< HEAD
 //   //hood.extend();
 //   fullIntake();
 //   pros::delay(1100); //wait for balls to be scored
@@ -653,6 +701,726 @@ void leftQual(){
 //   pros::delay(400);
 
 //   //wing.retract(); //put wing down
+=======
+  hood.extend();
+  chassis.pid_drive_set(-40, 25);
+  fullIntake();
+  pros::delay(1100); //wait for balls to be scored
+  stopIntake();
+
+  chassis.drive_angle_set(270);
+  chassis.pid_drive_set(0, 0);
+
+  chassis.pid_turn_set(10.5, 105); // turn to face next set of balls while at long goal
+  pros::delay(800);
+
+  chassis.pid_drive_set(17.1, 60); //move forward into next set of balls
+  hood.retract();
+  fullIntake();
+  pros::delay(800);
+  
+  chassis.pid_turn_set(48, 115); // facing mid low goal
+  pros::delay(600);
+
+  chassis.pid_drive_set(get_distance(-23.8, -19.729, -13.5, -13.5) - 1, 65); //drive into low goal
+  stopIntake();
+  pros::delay(600);
+
+  fullOuttake(); //outtake to score low goal
+  pros::delay(1750);
+  stopIntake(); //stop scoring
+  
+  chassis.pid_turn_set(45, 105); //turn to face back to wing setup
+  pros::delay(400);
+
+  chassis.pid_drive_set(-28, 70); //drive backwards to set up wing push
+  pros::delay(900);
+
+  chassis.pid_turn_set(270, 110); //turn to set up wing push
+  pros::delay(600);
+
+  wing.retract();
+
+  chassis.pid_drive_set(-25, 127); //drive backwards for wing push
+  chassis.pid_wait();
+}
+
+void rightQual(){
+  chassis.drive_angle_set(90_deg); //sets initial heading to facing 90 degrees
+  wing.extend();
+
+  chassis.pid_turn_set(get_heading(-45.833, -13.946, -21, -23.5), 127, true); //turn to face balls
+  pros::delay(600);
+
+  chassis.pid_drive_set(get_distance(-45.833, -13.946, -21, -23.5), 60);
+  fullIntake(); //intake balls  
+  pros::delay(800);
+  matchLoad.extend(); //extend matchload
+  pros::delay(200);
+  chassis.pid_turn_set(get_heading(-21, -23.5, -43.327, -45.5), 110); //turn to matchload setup
+  pros::delay(500);
+
+  // chassis.pid_drive_set(get_distance(-28.707, -21, -43.327, -45.5), 90); //drive to matchload setup
+  // pros::delay(800);
+
+  chassis.pid_drive_set(31, 90); //drive to matchload setup
+  pros::delay(800);
+
+  chassis.pid_turn_set(270, 105); //turn to face matchload
+  pros::delay(400);
+
+  fullIntake(); //intake matchload balls
+  chassis.pid_drive_set(22, 65); //drive into matchload while intaking
+  pros::delay(1350);
+
+  chassis.pid_drive_set(-29, 110); //drive backwards into long goal
+  pros::delay(600);
+
+  slowOuttake(); //outtake a little to free up balls
+  pros::delay(250);
+  hood.extend();
+  fullIntake(); //score
+
+  matchLoad.retract(); //retract matchload 
+  chassis.pid_drive_set(-20, 50); //keep wheels driving back to help score
+
+  pros::delay(1800); //wait for balls to be scored
+  stopIntake();
+
+  chassis.pid_turn_set(315, 127); //turn to face wing setup
+  pros::delay(450);
+  
+  chassis.pid_drive_set(14.2, 127); //drive to alley lane
+  pros::delay(600);
+
+  chassis.pid_turn_set(270, 105); //turn to face direction for wing
+  pros::delay(550);
+
+  wing.retract(); //put wing down
+ 
+  chassis.pid_drive_set(-30, 127); //drive into alley and wing
+
+  chassis.pid_wait();
+}
+
+void leftElim(){
+  chassis.drive_angle_set(90_deg); //sets initial heading to facing 90 degrees
+  wing.extend();
+
+  chassis.pid_turn_set(get_heading(-45.833, 13.946, -22, 23.5), 127, true); //turn to face balls
+  pros::delay(600);
+
+  chassis.pid_drive_set(get_distance(-45.833, 13.946, -22, 23), 65);
+  fullIntake(); //intake balls  
+  pros::delay(800);
+  matchLoad.extend(); //extend matchload
+  pros::delay(200);
+  chassis.pid_turn_set(get_heading(-22, 23, -43.327, 45.5), 110); //turn to matchload setup
+  pros::delay(500);
+
+  chassis.pid_drive_set(32, 90); //drive to matchload setup
+  pros::delay(900);
+
+  chassis.pid_turn_set(270, 105); //turn to face matchload
+  pros::delay(400);
+
+  fullIntake(); //intake matchload balls
+  chassis.pid_drive_set(23.5, 70); //drive into matchload while intaking
+  pros::delay(800);
+  chassis.pid_drive_set(-0.25, 40); //drive back slightly
+  pros::delay(200);
+  chassis.pid_turn_set(270, 105);
+  pros::delay(200);
+
+  chassis.pid_drive_set(-29, 110); //drive backwards into long goal
+  
+  pros::delay(500);
+
+  slowOuttake(); //outtake a little to free up balls
+  pros::delay(250);
+  hood.extend();
+  fullIntake(); //score
+
+  matchLoad.retract(); //retract matchload 
+  chassis.pid_drive_set(-20, 40); //keep wheels driving back to help score
+
+  pros::delay(1800); //wait for balls to be scored
+  stopIntake();
+
+  chassis.pid_turn_set(319, 127); //turn to face wing setup
+  pros::delay(400);
+  
+  chassis.pid_drive_set(10.5, 127); //drive to alley lane
+  pros::delay(600);
+
+  chassis.pid_turn_set(267, 105); //turn to face direction for wing
+  pros::delay(400);
+
+  wing.retract(); //put wing down
+ 
+  chassis.pid_drive_set(-24, 127); //drive into alley and wing
+
+}
+void doNothing() {
+  chassis.pid_drive_set(2, 70);
+}
+
+/**
+ * @brief skills code
+ *
+*/
+void skills(){
+  chassis.drive_angle_set(90); //sets initial heading to facing 0 degrees
+  wing.extend();
+  
+
+  chassis.pid_drive_set(get_distance(-45.833, 13.946, -34.6, 13.946), 105);
+  pros::delay(400);
+
+  chassis.pid_turn_set(get_heading(-34.6, 13.946,-22.8, 24.4), 105, true); //turn to face balls
+  pros::delay(500);
+ 
+  chassis.pid_drive_set(get_distance(-34.6, 14.917,-22.8, 24.4), 65);
+  fullIntake(); //intake balls
+  pros::delay(500);
+  
+  stopIntake();
+  pros::delay(300);
+ //intake balls
+  
+  
+  chassis.pid_turn_set(get_heading(-22.8, 24.4,-9.882, 10.276)+180, 105);//turn to mid goal
+  pros::delay(500);
+
+  chassis.pid_drive_set(-1*(get_distance(-22.8, 24.4,-9.882, 10.276) ), 75); //drive into mid goal
+  chassis.pid_wait();
+
+  setIntake(50, -50, 70);
+  pros::delay(1200);
+  // stopIntake(); //STOP intake balls
+  // tripleStateStore();
+
+  chassis.pid_drive_set(get_distance(-9.882, 10.276,-46.43, 41), 95); //drive up to 1st matchload
+  pros::delay(300);
+  stopIntake(); //STOP intake balls
+  pros::delay(800);
+
+
+  chassis.pid_turn_set(270, 105);
+  matchLoad.extend();
+
+  pros::delay(500);
+  chassis.pid_drive_set(13.5, 70); //drive into matchload
+  fullIntake();
+  pros::delay(600);
+  pros::delay(1500);
+  chassis.pid_drive_set(-13, 105); //drive out of matchload
+  pros::delay(500);
+
+  chassis.pid_turn_set(get_heading(-46.43, 41.5, -37.243, 55.834) + 180, 105); //turn to face point beyond long goal
+  pros::delay(500);
+
+  chassis.pid_drive_set(-get_distance(-46.43, 41.5, -37.243, 55.834)+2, 120); //drive past long goal
+  pros::delay(500);
+
+  chassis.pid_turn_set(270, 105);
+  pros::delay(500);
+  stopIntake();
+
+  chassis.pid_drive_set(-get_distance(-37.243, 55.834, 38.312, 55.834), 115); //drive to other side of field
+  pros::delay(1500);
+
+  matchLoad.retract();
+
+  chassis.pid_turn_set(180, 105); //turn to set up for scoring
+  pros::delay(500);
+  chassis.pid_drive_set(11.5, 115); // + 1, drive perpendicular to long
+  pros::delay(500);
+  chassis.pid_turn_set(90, 105); //turn to face long goal
+  pros::delay(500);
+  chassis.pid_drive_set(-14, 85);
+  pros::delay(600);
+  fullIntake();
+  chassis.pid_turn_set(90, 105); //turn to face long goal
+
+  
+  pros::delay(400);
+  chassis.pid_drive_set(-20, 105);
+  pros::delay(1800);//score
+  tripleStateStore();
+  stopIntake();
+  chassis.pid_drive_set(get_distance(28.596,46.412, 32, 46.259), 105);
+  
+  pros::delay(300);
+  chassis.pid_turn_set(90, 85); //turn to be straight
+  matchLoad.extend();
+  pros::delay(300);
+  chassis.pid_drive_set(get_distance(32, 46.259,59,46.259), 60); //drive into 2nd matchload
+  fullIntake();
+  pros::delay(800);
+  pros::delay(1900);  
+  stopIntake();
+  chassis.pid_drive_set(-get_distance(29.5, 46.259,59,46.25), 100);
+  pros::delay(650);
+  fullIntake();
+  pros::delay(2000);//score
+  stopIntake();
+
+  // // removed hood push
+  // chassis.pid_drive_set(6, 85); // hood push start
+  // pros::delay(400); // idk hood wait
+  // chassis.pid_drive_set(-6, 105); // hood push end
+  // pros::delay(400); // idk hood wait
+
+  matchLoad.retract();
+  chassis.pid_drive_set(get_distance(28.36, 46.25,47.451,46.25), 110);
+  pros::delay(500);
+  chassis.pid_turn_set(get_heading(47.451,46.25,62.698,23.449), 105); //turn to point beyond wall
+  pros::delay(450);
+  chassis.pid_drive_set(get_distance(47.451,46.25,62.698,23.449)-11, 105); //drive into wall
+  pros::delay(600);
+  // chassis.pid_swing_set(ez::LEFT_SWING, 180, 90);
+  // pros::delay(500);
+  chassis.pid_swing_set(ez::LEFT_SWING, 177, 90, 50);
+
+  pros::delay(700);
+  chassis.pid_drive_set(8,60); //uhhh
+  pros::delay(600);
+
+  chassis.pid_drive_set(66, 65); //barrier cross changed 70->85, 55 -> 48
+  //changed, go all the way to matchload
+  fullIntake();
+  pros::delay(3200);
+
+  //matchLoad.extend();
+  // pros::delay(800);
+  // chassis.pid_swing_set(ez::LEFT_SWING, 270, 100, 5);
+
+  // pros::delay(250);
+  // chassis.pid_drive_set(-10, 80);
+  // pros::delay(500);
+
+  chassis.pid_swing_set(ez::RIGHT_SWING, 270, 90, -40); //turn to put back to wall
+  pros::delay(1000);
+
+  chassis.pid_drive_set(-10, 55); //keep driving back into wall;
+  pros::delay(500);
+  matchLoad.extend();
+  double distance_reset_y = get_y(1);
+  chassis.drive_angle_set(270); //sets current heading to facing 270 degrees
+
+  chassis.pid_swing_set(ez::LEFT_SWING, get_heading(63.372,distance_reset_y,20,-23.015), 100);
+  pros::delay(500);
+  chassis.pid_drive_set(get_distance(58.372,distance_reset_y,20,-23.015), 100); //clear balls in front of mid goal
+  chassis.pid_wait();
+  chassis.pid_turn_set(get_heading(20,-23.015,8,-8)+176.5, 100); //turn to face back to mid goal
+  stopIntake();
+
+  pros::delay(500);
+  chassis.pid_drive_set(-(get_distance(20,-23.015,8,-8) + 2.6), 100); // drive into mid goal
+  chassis.pid_wait();
+  
+
+  midGoalIntake();
+  setIntake(70,-70, 70);
+  pros::delay(1200);
+  setIntake(40, -40, 40);
+  pros::delay(1600);
+  stopIntake();
+  chassis.pid_drive_set(-0.5, 40); //drive ba ckward slightly to nudge blocks in further
+  pros::delay(600);
+
+  chassis.pid_turn_set(get_heading(8, -8, 43, -41), 100); //turn to face setup for matchload
+  chassis.pid_drive_set(get_distance(8, -8, 43, -41)+0.5, 110); //drive to matchload setup)
+  pros::delay(1000);
+
+  //3rd matchload:
+
+  chassis.pid_turn_set(90, 105); //turn to face matchload
+  matchLoad.extend(); 
+  pros::delay(500);
+
+  chassis.pid_drive_set(12.4, 65); //drive into matchload while intaking
+  fullIntake();
+  pros::delay(2700);  
+
+  chassis.pid_drive_set(-11, 105); //drive out of matchload while intaking
+  pros::delay(500);
+  stopIntake();
+
+  chassis.pid_turn_set(get_heading(43, -42, 34.243, -53.834) + 180, 105); //turn to face point beyond long goal
+  pros::delay(500);
+
+  chassis.pid_drive_set(-get_distance(43, -42, 34.243, -53.834), 105); //drive past long goal
+  pros::delay(550);
+
+  chassis.pid_turn_set(90, 105);
+  pros::delay(500);
+  stopIntake();
+  setIntake(50,-50, 50);
+
+  //**maybe make faster */
+  chassis.pid_drive_set(-get_distance(34.243, -53.834, -38.312, -53.834), 115); //drive to other side of field
+  pros::delay(1650);
+
+  matchLoad.retract();
+
+  chassis.pid_turn_set(0, 105); //turn to set up for scoring
+  pros::delay(400);
+  chassis.pid_drive_set(10, 105); // + 1
+  pros::delay(450);
+
+  
+  chassis.pid_turn_set(270, 105); //turn to face long goal
+  pros::delay(400);
+  chassis.pid_drive_set(-15, 85);
+  pros::delay(550);
+  fullIntake();
+  
+  pros::delay(300);
+  chassis.pid_drive_set(-20, 10);
+  pros::delay(1800);//score
+  stopIntake();
+
+  chassis.pid_drive_set(get_distance(-28.596,-46.412, -32, -46.259), 105);
+  
+  pros::delay(300);
+  chassis.pid_turn_set(270, 85); //turn to be straight
+  matchLoad.extend();
+  pros::delay(300);
+  chassis.pid_drive_set(get_distance(-32, -46.259, -59, -46.259), 60); //drive into 4th matchload
+  fullIntake();
+  pros::delay(800);
+  pros::delay(1900);  
+  stopIntake();
+  chassis.pid_drive_set(-get_distance(-29.5, -46.259, -59, -46.25)-2, 90);
+  pros::delay(800);
+  fullIntake();
+  chassis.pid_drive_set(-40, 20);
+
+  pros::delay(2700);//score
+  stopIntake();
+  matchLoad.retract();
+  chassis.pid_drive_set(5, 85); // hood push start
+  pros::delay(400);
+
+  chassis.pid_drive_set(-6, 105); // hood push end
+  pros::delay(300);
+  chassis.drive_angle_set(270);
+  chassis.pid_drive_set(get_distance(-28.36, -46.25, -47.451, -46.25), 95);
+  pros::delay(600);
+  chassis.pid_turn_set(get_heading(-47.451,-46.25,-62.698,-23.449), 75); //turn to point beyond wall
+  pros::delay(500);
+  chassis.pid_drive_set(get_distance(-47.451,-46.25,-62.698,-23.449)-10, 75); //drive into wall
+  pros::delay(600);
+
+ chassis.pid_swing_set(ez::LEFT_SWING, 0, 90, 50);
+
+  pros::delay(750);
+  chassis.pid_drive_set(30,60); //uhhh
+  pros::delay(600);
+
+  chassis.pid_drive_set(16, 60); //park
+  fullIntake();
+  pros::delay(1000);
+  //matchLoad.extend();
+  pros::delay(1000);
+}
+
+void soloAWP() {
+  chassis.drive_angle_set(0_deg); //sets initial heading to facing 0 degrees
+  wing.extend();
+  
+  chassis.pid_drive_set(30, 100); //drive till in front of match load
+  pros::delay(800);
+  
+  matchLoad.extend();
+  chassis.pid_turn_set(270_deg, 115); //turn to face match load
+  pros::delay(425);
+
+  chassis.pid_drive_set(13, 75); //drive into matchload
+  fullIntake();
+  pros::delay(850); //wait for balls to be intaken
+
+  chassis.pid_drive_set(-33, 95); //move backwards into long goal
+  pros::delay(650); //wait a bit before retracting matchload
+  matchLoad.retract(); //retract match load 
+  pros::delay(150);
+
+  hood.extend();
+  fullIntake();
+  pros::delay(700); //wait for balls to be scored
+  stopIntake();
+
+  chassis.drive_angle_set(270);
+
+  chassis.pid_turn_set(164, 115); // turn to face next set of balls while at long goal
+  pros::delay(700);
+
+  chassis.pid_drive_set(14, 60); //move forward into next set of balls
+  hood.retract();
+  fullIntake();
+  pros::delay(700);
+
+  chassis.pid_turn_set(180, 105); // turn to face next balls
+  pros::delay(500);
+
+  chassis.pid_drive_set(47, 100);
+  pros::delay(1000);
+  matchLoad.extend();
+
+  chassis.pid_turn_set(get_heading(-23, -22, -41, -48.3), 90);
+  pros::delay(500);
+
+  chassis.pid_drive_set(get_distance(-23, -22, -41, -48.3) - 2, 105);
+  pros::delay(800);
+
+  chassis.pid_turn_set(270, 105);
+
+  chassis.pid_drive_set(-13, 80); //move backwards into long goal
+  pros::delay(700); //wait a bit before retracting matchload
+  
+
+  chassis.pid_drive_set(-40, 30);
+
+  hood.extend();
+  fullIntake();
+  pros::delay(1000); //wait for balls to be scored
+  chassis.pid_drive_set(0, 1);
+  stopIntake();
+
+  chassis.pid_drive_set(28.1, 75); //drive into matchload
+  pros::delay(200);
+  hood.retract();
+  fullIntake();
+  pros::delay(1300); //wait for balls to be intaken
+
+  chassis.pid_drive_set(-9, 90);
+  pros::delay(800);
+  matchLoad.retract();
+
+  chassis.pid_turn_set(47, 105);
+  pros::delay(500);
+
+  chassis.pid_drive_set(get_distance(-48.148, -47.114, -23, -22) + 1, 80); //move forward into next set of balls
+  hood.retract();
+  pros::delay(800);
+
+  chassis.pid_drive_set(get_distance(-23.8, -19.729, -13.5, -13.5) + 8, 65); //drive into low goal
+  stopIntake();
+  pros::delay(450);
+
+  fullOuttake(); //score low goal
+}
+void soloAWPYellow() {
+  chassis.drive_angle_set(180_deg); //sets initial heading to facing 180 degrees
+  wing.extend();
+  tripleStateStore();
+
+  chassis.pid_drive_set(32.8, 80); //drive till in front of match load
+  pros::delay(1000);
+  
+  matchLoad.extend();
+  chassis.pid_turn_set(270_deg, 105); //turn to face match load
+  pros::delay(450);
+
+  chassis.pid_drive_set(12, 75); //drive into matchload
+  fullIntake();
+  pros::delay(950); //wait for balls to be intaken
+
+  chassis.pid_drive_set(-33, 80); //move backwards into long goal
+  pros::delay(700); //wait a bit before retracting matchload
+  matchLoad.retract(); //retract match load 
+  pros::delay(150);
+
+  tripleStateLongGoal();
+
+  fullIntake();
+  pros::delay(1050); //wait for balls to be scored
+  stopIntake();
+
+  chassis.pid_turn_set(10, 105); // turn to face next set of balls while at long goal
+  pros::delay(700);
+
+  chassis.pid_drive_set(15, 75); //move forward into next set of balls
+  tripleStateStore();
+  fullIntake();
+  pros::delay(400);
+
+  chassis.pid_turn_set(0, 105); //turn to face next set of balls on left side of field
+  pros::delay(100);
+
+  chassis.pid_drive_set(46, 105); //move forward into next set of balls
+  pros::delay(900);
+
+  pros::delay(200);
+  setIntake(0, 0,0); //stop intaking
+  matchLoad.extend(); //extend match load to trap balls
+
+
+  chassis.pid_turn_set(get_heading(-22.331, 19.883, -48.43, 50), 115); // turn to set up for left long goal
+  pros::delay(350);
+
+  chassis.pid_drive_set(get_distance(-22.331, 19.883, -48.43, 50), 95);
+  pros::delay(1150);
+
+  chassis.pid_turn_set(270, 105); //turn to face back to left long goal
+  pros::delay(400);
+
+  chassis.pid_drive_set(-19, 95); //drive backwards into long goal
+  pros::delay(500);
+  
+  tripleStateLongGoal();
+  fullIntake();
+  chassis.pid_drive_set(-20, 20);
+  pros::delay(1450);//score
+  stopIntake();
+  tripleStateStore();
+
+  chassis.pid_drive_set(30.2, 75); //drive into left matchload
+  fullIntake();
+  pros::delay(1300);
+
+  chassis.pid_drive_set(-11, 90);
+  pros::delay(600);
+
+  matchLoad.retract();
+
+  chassis.pid_turn_set(get_heading(-48.164, 45, -9.5, 7.5) + 180, 105);
+  pros::delay(500);
+
+  chassis.pid_drive_set(-get_distance(-48.164, 45, -9.5, 7.5), 100);
+  pros::delay(1100);
+
+  tripleStateMidGoal();
+  midGoalIntake();
+
+}
+void soloAWPPurple() {
+  chassis.drive_angle_set(180_deg); //sets initial heading to facing 180 degrees
+  wing.extend();
+  tripleStateStore();
+
+  chassis.pid_drive_set(32.8, 80); //drive till in front of match load
+  pros::delay(1000);
+  
+  matchLoad.extend();
+  chassis.pid_turn_set(270_deg, 105); //turn to face match load
+  pros::delay(450);
+
+  chassis.pid_drive_set(12, 75); //drive into matchload
+  fullIntake();
+  pros::delay(900); //wait for balls to be intaken
+
+  chassis.pid_drive_set(-33, 80); //move backwards into long goal
+  pros::delay(700); //wait a bit before retracting matchload
+  matchLoad.retract(); //retract match load 
+  pros::delay(150);
+
+  tripleStateLongGoal();
+
+  fullIntake();
+  pros::delay(1050); //wait for balls to be scored
+  stopIntake();
+
+  chassis.pid_turn_set(10, 105); // turn to face next set of balls while at long goal
+  pros::delay(700);
+
+  chassis.pid_drive_set(15, 75); //move forward into next set of balls
+  tripleStateStore();
+  fullIntake();
+  pros::delay(400);
+
+  chassis.pid_turn_set(0, 105); //turn to face next set of balls on left side of field
+  pros::delay(100);
+
+  chassis.pid_drive_set(46, 105); //move forward into next set of balls
+  pros::delay(900);
+
+  pros::delay(200);
+  setIntake(0, 0, 0); //stop intaking
+  matchLoad.extend(); //extend match load to trap balls
+
+
+  chassis.pid_turn_set(get_heading(-22.331, 19.883, -48.43, 50), 115); // turn to set up for left long goal
+  pros::delay(350);
+
+  chassis.pid_drive_set(get_distance(-22.331, 19.883, -48.43, 50), 95);
+  pros::delay(1150);
+
+  chassis.pid_turn_set(270, 105); //turn to face back to left long goal
+  pros::delay(400);
+
+  chassis.pid_drive_set(-19, 95); //drive backwards into long goal
+  pros::delay(500);
+  
+  tripleStateLongGoal();
+  fullIntake();
+  chassis.pid_drive_set(-20, 20);
+  pros::delay(1450);//score
+  stopIntake();
+  tripleStateStore();
+
+  chassis.pid_drive_set(30.2, 65); //drive into left matchload
+  fullIntake();
+  pros::delay(1400);
+
+  chassis.pid_drive_set(-11, 90);
+  pros::delay(600);
+
+  matchLoad.retract();
+
+  chassis.pid_turn_set(get_heading(-48.164, 45, -11.5, 7.5) + 180, 105);
+  pros::delay(500);
+
+  chassis.pid_drive_set(-get_distance(-48.164, 45, -10.5, 7.5)-1, 100);
+  pros::delay(1100);
+
+  tripleStateMidGoal();
+  midGoalIntake();
+
+}
+
+/**
+ * @brief returns heading that bot needs to turn to to face a given point
+ * @note dest_x - current_x (or change in x) cannot equal 0
+ * @param current_x current x-coord of bot
+ * @param current_y current y-coord of bot
+ * @param dest_x x coord of point that bot needs to turn to
+ * @param dest_y y coord of point that bot needs to turn to
+ * @return heading for bot to turn to, based on its current/desired position
+ */
+float get_heading(float current_x, float current_y, float dest_x, float dest_y) {
+  float delta_x = dest_x - current_x;
+  float delta_y = dest_y - current_y;
+
+  if (delta_x < 0.000001 && delta_x > -0.000001) {
+    throw std::invalid_argument("dest_x - current_x cannot = 0");
+  }
+
+  float alpha = atan(delta_y / delta_x) * 180 / acos(-1);
+  
+  float theta;
+
+  if (delta_x > 0) {
+    theta = 90 - alpha;
+  }
+  if (delta_x < 0) {
+    theta = 270 - alpha;
+  }
+  
+  return theta;
+}
+
+/**
+ * @brief gets distance between current position and desired position of bot
+ */
+float get_distance(float current_x, float current_y, float dest_x, float dest_y) {
+  return sqrt(pow(dest_x - current_x, 2) + pow(dest_y - current_y, 2));
+}
+
+void match_load_procedure(int times, double wiggle_amount) {
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
  
 //   chassis.pid_drive_set(-30, 127); //drive into alley and wing
 
@@ -676,9 +1444,163 @@ void leftQual(){
 //   chassis.pid_turn_set(get_heading(-34.6, 13.946,-22.8, 24.4), 105, true); //turn to face balls
 //   pros::delay(500);
  
+<<<<<<< HEAD
 //   chassis.pid_drive_set(get_distance(-34.6, 14.917,-22.8, 24.4), 65);
 //   fullIntake(); //intake balls
 //   pros::delay(500);
+=======
+  for (int i = 0; i < times; i++) {
+    chassis.pid_drive_set(-(wiggle_amount), 40);
+    pros::delay(200);
+    chassis.pid_drive_set(wiggle_amount, 40);
+    pros::delay(200);
+  }
+
+  pros::delay(1700 - times * 300); //wait for balls to be intaken
+}
+/**
+ * @brief returns (with double precision) x-coordinate of the center of the bot on the field
+ * @brief from the perspective of red side, positive x is forward, positive y is left
+ * @details uses distance sensors to calculate position based on current distance to walls
+ * @param facing 1 = +x, 2 = +y, 3 = -x, 4 = -y
+ */
+double get_x(int facing) {
+  double x;
+
+
+  if (facing == 1) {
+    double dist = backDistanceSensor.get() / 25.4 + BOT_LENGTH / 2; //distance from wall to center of bot, converted to inches
+    x = dist - 70; // distance from center to edge of field is 70 inches
+  }
+  else if (facing == 3) {
+    double dist = backDistanceSensor.get() / 25.4 + BOT_LENGTH / 2; 
+    x = 70 - dist;
+  }
+  else if (facing == 2) {
+    double dist = leftDistanceSensor.get() / 25.4 + BOT_WIDTH / 2;
+    x = dist - 70;
+  }
+  else { //facing = 4
+    double dist = rightDistanceSensor.get() / 25.4 + BOT_WIDTH / 2;
+    x = 70 - dist;
+  }
+
+  return x;
+}
+
+/**
+ * @brief returns (with double precision) y-coordinate of the center of the bot on the field
+ * @brief from the perspective of red side, positive x is forward, positive y is left
+ * @details uses distance sensors to calculate position based on current distance to walls
+ * @param facing 1 = +x, 2 = +y, 3 = -x, 4 = -y
+ */
+double get_y(int facing) {
+  double y;
+  double side_dist_to_center; //distance from side distance sensor to center of bot
+  double back_dist_to_center; //distance from back distance sensor to center of bot
+  //divide values by 25.4 to convert from mm to inches
+  if (facing == 1) {
+    double dist = leftDistanceSensor.get() / 25.4 + 13.5 / 2; //distance from wall to center of bot, converted to inches
+    y = dist - 70; // distance from center to edge of field is 70 inches
+  }
+  return y;
+}
+
+void tripleStateLongGoal() {
+  // tripleStateDown.extend();
+  // tripleStateUp.extend();
+}
+
+void tripleStateStore() {
+  // tripleStateDown.retract(); 
+  // tripleStateUp.extend();
+}
+
+void tripleStateMidGoal() {
+  // tripleStateDown.retract();
+  // tripleStateUp.retract();
+}
+
+void fullIntake() {
+  setIntake(127, 127, 127);
+}
+
+void fullOuttake() {
+  setIntake(-127, -127, -75);
+}
+void slowOuttake() {
+  setIntake(-40, -40, -40);
+}
+void stopIntake() {
+  setIntake(0, 20, 0);
+}
+void midGoalIntake() {
+  setIntake(50,-50, 100);
+}
+double getDist() {
+  std::vector<double> deltas;
+  deltas.push_back(driveLeftFront.get_position());
+  deltas.push_back(driveLeftMiddle.get_position());
+  deltas.push_back(driveLeftBack.get_position());
+  deltas.push_back(driveRightFront.get_position());
+  deltas.push_back(driveRightMiddle.get_position());
+  deltas.push_back(driveRightBack.get_position());
+  for (auto &d: deltas) {
+    d*=(M_PI*3.25/360.0); //convert degrees into distance
+  }
+  double sum = 0;
+  for (auto &d: deltas) {
+    sum+=d; 
+  }
+  return sum/6.0; //avg distance
+}
+double getTheta() {
+  return chassis.drive_imu_get();
+}
+void localizationTask(void*, double theta) {
+  double last_x = 0;
+  double last_y= 0;
+  double last_theta = theta;
+
+  while(true) {
+    double dx = getDist()*cos(last_theta)-last_x;
+    double dy = getDist()*sinf(last_theta)-last_y;
+    double dtheta = getTheta()-last_theta;
+    update(dx, dy, dtheta);
+    double dist = leftDistanceSensor.get(); //change this to incorporate more distance sensors
+    weighting(dist);
+    particles = resample();
+    currentEstimate = estimatePosition();
+    last_x = getDist()*cos(getTheta());
+    last_y = getDist()*sin(getTheta());
+    last_theta = getTheta();
+
+    pros::delay(10);
+  }
+}
+Particle estimatePosition() {
+  Particle est{0,0,0,0};
+  for (auto &p : particles) {
+    est.x += p.x*p.weight;
+    est.y += p.y*p.weight;
+    est.theta += p.theta*p.weight;
+
+  }
+  return est;
+}
+void update(double dx, double dy, double dtheta) {
+  for (auto &p : particles) {
+    double noise_x = randomGaussian(0, 0.5);  //noise to simulate variance, tune these values
+    double noise_y = randomGaussian(0, 0.5);
+    double noise_theta = randomGaussian(0, 0.1);
+
+    p.x += (noise_x +dx);
+    p.y += (noise_y +dy);
+    p.theta += (noise_theta +dtheta); 
+    //update all variables for each particle ^^
+
+  }
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
   
 //   stopIntake();
 //   pros::delay(300);

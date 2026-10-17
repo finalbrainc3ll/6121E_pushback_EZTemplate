@@ -81,8 +81,56 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+<<<<<<< HEAD
       
       
+=======
+      {"Left Qual", leftQual},
+      {"gurt", doNothing},
+      {"right 3+4", rightLowGoal},
+      
+      
+      {"Right Qual", rightQual},
+      {"Solo AWP", soloAWP},
+      
+      {"Left Elim", leftElim},
+    
+      
+      
+      
+
+
+
+      {"Turn\n\nTurn 3 times.", turn_example},
+
+
+
+      {"Solo AWP Purple", soloAWPPurple},
+
+      {"Solo AWP Yellow", soloAWPYellow},
+
+      {"Skills", skills},
+
+
+
+
+      {"Turn\n\nTurn 3 times.", turn_example},
+
+      {"Drive\n\nDrive forward and come back", drive_example},
+      
+
+      
+
+      {"Left Elim", leftElim},
+
+      {"Left Qual", leftQual},
+
+     
+
+
+
+      {"Left Qual", leftQual},
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
   
       
       // {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
@@ -305,8 +353,32 @@ void opcontrol() {
             //     tripleStateDown.retract();
             //     tripleStateUp.extend();
             // }
+<<<<<<< HEAD
             
             
+=======
+            if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) { 
+              hood.extend();
+            } else{
+              hood.retract();
+              
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
+              midGoalDescore.toggle();
+              if (midGoalDescore.is_extended()) {
+                matchLoad.retract();
+              }
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){
+              wing.toggle();
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)){
+                matchLoad.toggle();
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
+                intakeState = 0;
+            }
+>>>>>>> 125ec95671c2e33cd84d9d4ef839f63fc4d90a0d
             
     
     pros::delay(20);
